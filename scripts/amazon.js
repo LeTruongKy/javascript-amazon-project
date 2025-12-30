@@ -1,7 +1,10 @@
+import { cart, addToCart, updateCartQuantity } from "../data/cart.js";
+import { products } from "../data/products.js";
+
 const displayProduct = () => {
-    const productGrid = document.querySelector('.products-grid');
-    products.forEach((item, index) => {
-        productGrid.innerHTML += `
+  const productGrid = document.querySelector('.products-grid');
+  products.forEach((item, index) => {
+    productGrid.innerHTML += `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -46,12 +49,30 @@ const displayProduct = () => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart"
+          data-product-name="${item.name}"
+          data-product-price="${(item.priceCents / 100).toFixed(2)}"
+          data-product-id="${item.id}">
             Add to Cart
           </button>
         </div>
     `
+  },)
+  const iconsAdded = document.querySelectorAll('.added-to-cart')
+  document.querySelectorAll('.js-add-to-cart')
+    .forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const productId = button.dataset.productId;
+        addToCart(productId);
+        updateCartQuantity();
+        iconsAdded[index].style.opacity = 1;
+        setTimeout(() => {
+          iconsAdded[index].style.opacity = 0;
+        }, 3000)
+      })
     })
 }
 displayProduct();
+
+
 
