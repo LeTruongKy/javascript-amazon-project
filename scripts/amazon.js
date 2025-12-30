@@ -1,6 +1,6 @@
 import { cart, addToCart, updateCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
-
+import { formatCurrency } from "./utils/money.js";
 const displayProduct = () => {
   const productGrid = document.querySelector('.products-grid');
   products.forEach((item, index) => {
@@ -24,7 +24,7 @@ const displayProduct = () => {
           </div>
 
           <div class="product-price">
-            $${(item.priceCents / 100).toFixed(2)}
+            $${formatCurrency(item.priceCents)}
           </div>
 
           <div class="product-quantity-container">
