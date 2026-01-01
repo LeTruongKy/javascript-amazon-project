@@ -1,6 +1,6 @@
 import { cart, addToCart, caculateCartQuantity } from "../data/cart.js";
 import { products } from "../data/products.js";
-import { formatCurrency } from "./utils/money.js";
+import formatCurrency from "./utils/money.js";
 const displayProduct = () => {
   const productGrid = document.querySelector('.products-grid');
   products.forEach((item, index) => {
