@@ -101,13 +101,13 @@ export function renderOrderSummary() {
         return html;
     }
 
-    // updateCartQuantity();
+    updateCartQuantity();
     displayCheckout();
 
-    // function updateCartQuantity() {
-    //     const cartTotalQuantity = caculateCartQuantity();
-    //     document.querySelector('.js-return-to-home-link').innerHTML = `${cartTotalQuantity} items`
-    // }
+    function updateCartQuantity() {
+        const cartTotalQuantity = caculateCartQuantity();
+        document.querySelector('.js-return-to-home-link').innerHTML = `${cartTotalQuantity} items`
+    }
 
 
     document.querySelectorAll('.delete-quantity-link')
