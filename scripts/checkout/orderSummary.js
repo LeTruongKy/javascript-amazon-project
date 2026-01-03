@@ -11,7 +11,6 @@ import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary() {
     const displayCheckout = () => {
-        console.log(cart)
         let cartSummaryHTML = ''
         cart.cartItems.forEach((cartItem) => {
             const productId = cartItem.productId;
