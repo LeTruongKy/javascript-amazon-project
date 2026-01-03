@@ -41,6 +41,7 @@ const displayProduct = () => {
               <option value="10">10</option>
             </select>
           </div>
+          ${item.extraInfoHTML()}
 
           <div class="product-spacer"></div>
 
