@@ -1,31 +1,31 @@
-import { cart, caculateCartQuantity } from '../../data/cart.js'
+import { cart } from '../../data/cart-class.js'
 import { getProduct } from "../../data/products.js";
 import formatCurrency from "../utils/money.js";
 import { getDeliveryOption } from "../../data/deliveryOptions.js";
 export function renderPaymentSummary() {
 
-    let productPriceCents = 0
-    let shippingPriceCents = 0
+  let productPriceCents = 0
+  let shippingPriceCents = 0
 
-    cart.forEach(cartItem => {
-        const product = getProduct(cartItem.productId);
-        productPriceCents += product.priceCents * cartItem.quantity
+  cart.cartItems.forEach(cartItem => {
+    const product = getProduct(cartItem.productId);
+    productPriceCents += product.priceCents * cartItem.quantity
 
-        let deliveryOption = getDeliveryOption(cartItem.deliveryOptionId)
-        shippingPriceCents += deliveryOption.priceCents
+    let deliveryOption = getDeliveryOption(cartItem.deliveryOptionId)
+    shippingPriceCents += deliveryOption.priceCents
 
-    });
+  });
 
-    const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
-    const taxCents = totalBeforeTaxCents * 0.1;
-    const orderTotal = totalBeforeTaxCents + taxCents
-    const paymentSummaryHTML = `
+  const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
+  const taxCents = totalBeforeTaxCents * 0.1;
+  const orderTotal = totalBeforeTaxCents + taxCents
+  const paymentSummaryHTML = `
     <div class="payment-summary-title">
             Order Summary
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (${caculateCartQuantity()}):</div>
+            <div>Items (${cart.caculateCartQuantity()}):</div>
             <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
           </div>
 
@@ -54,6 +54,6 @@ export function renderPaymentSummary() {
           </button>
     `
 
-    document.querySelector('.payment-summary').innerHTML = paymentSummaryHTML
+  document.querySelector('.payment-summary').innerHTML = paymentSummaryHTML
 
 }

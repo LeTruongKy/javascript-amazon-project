@@ -1,6 +1,6 @@
 import {
-    cart, removeFromCart, caculateCartQuantity, updateQuantity, updateDeliveryOption
-} from "../../data/cart.js";
+    cart
+} from "../../data/cart-class.js";
 import { products, getProduct } from "../../data/products.js";
 import formatCurrency from "../utils/money.js";
 import {
@@ -11,8 +11,9 @@ import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary() {
     const displayCheckout = () => {
+        console.log(cart)
         let cartSummaryHTML = ''
-        cart.forEach((cartItem) => {
+        cart.cartItems.forEach((cartItem) => {
             const productId = cartItem.productId;
 
             const matchingProduct = getProduct(productId);
@@ -105,7 +106,7 @@ export function renderOrderSummary() {
     displayCheckout();
 
     function updateCartQuantity() {
-        const cartTotalQuantity = caculateCartQuantity();
+        const cartTotalQuantity = cart.caculateCartQuantity();
         document.querySelector('.js-return-to-home-link').innerHTML = `${cartTotalQuantity} items`
     }
 
@@ -114,7 +115,7 @@ export function renderOrderSummary() {
         .forEach((link) => {
             link.addEventListener('click', () => {
                 const productId = link.dataset.productId;
-                removeFromCart(productId)
+                cart.removeFromCart(productId)
                 renderOrderSummary();
                 // updateCartQuantity();
                 renderPaymentSummary()
@@ -148,7 +149,7 @@ export function renderOrderSummary() {
                         if (e.key === "Enter") {
                             const newQuantity = Number(quantityInput.value);
                             if (newQuantity > 0 && newQuantity < 1000) {
-                                updateQuantity(productId, newQuantity);
+                                cart.updateQuantity(productId, newQuantity);
                                 link.innerHTML = `Update`;
                                 const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
                                 quantityLabel.textContent = newQuantity;
@@ -171,7 +172,7 @@ export function renderOrderSummary() {
                     const quantityInput = link.querySelector('.quantity-input');
                     const newQuantity = Number(quantityInput.value);
                     if (newQuantity > 0 && newQuantity < 1000) {
-                        updateQuantity(productId, newQuantity);
+                        cart.updateQuantity(productId, newQuantity);
                         link.innerHTML = `Update`;
                         const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
                         quantityLabel.textContent = newQuantity;
@@ -195,7 +196,7 @@ export function renderOrderSummary() {
         .forEach((element) => {
             element.addEventListener('click', () => {
                 const { productId, deliveryOptionId } = element.dataset;
-                updateDeliveryOption(productId, deliveryOptionId);
+                cart.updateDeliveryOption(productId, deliveryOptionId);
                 renderOrderSummary();
                 renderPaymentSummary()
             })
