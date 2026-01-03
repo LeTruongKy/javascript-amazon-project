@@ -8,7 +8,6 @@ import {
 
 } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from './paymentSummary.js';
-
 export function renderOrderSummary() {
     const displayCheckout = () => {
         let cartSummaryHTML = ''
@@ -16,7 +15,6 @@ export function renderOrderSummary() {
             const productId = cartItem.productId;
 
             const matchingProduct = getProduct(productId);
-
             const deliveryOptionId = cartItem.deliveryOptionId;
 
             const deliveryOption = getDeliveryOption(deliveryOptionId);

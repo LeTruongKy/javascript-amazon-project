@@ -1,9 +1,9 @@
 import { cart } from "../data/cart-class.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import formatCurrency from "./utils/money.js";
 
-
-const displayProduct = () => {
+loadProducts(renderProductGrid);
+function renderProductGrid() {
   const productGrid = document.querySelector('.products-grid');
   products.forEach((item, index) => {
     productGrid.innerHTML += `
@@ -74,14 +74,15 @@ const displayProduct = () => {
         }, 3000)
       })
     })
-}
-const updateCartQuantity = () => {
-  let cartTotalQuantity = cart.caculateCartQuantity()
-  document.querySelector('.cart-quantity').innerHTML = cartTotalQuantity;
+  const updateCartQuantity = () => {
+    let cartTotalQuantity = cart.caculateCartQuantity()
+    document.querySelector('.cart-quantity').innerHTML = cartTotalQuantity;
+  }
+  updateCartQuantity();
 }
 
 
-displayProduct();
-updateCartQuantity();
+renderProductGrid();
+
 
 
