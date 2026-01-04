@@ -6,12 +6,17 @@ import { cart } from "../data/cart-class.js";
 //import '../data/backend-practice.js'
 
 async function loadPage() {
-    await loadProductsFetch()
-    await new Promise((resolve) => {
-        cart.loadCart(() => {
-            resolve();
-        });
-    })
+    try {
+        await loadProductsFetch()
+        await new Promise((resolve) => {
+            cart.loadCart(() => {
+                resolve();
+            });
+        })
+    } catch (error) {
+        console.log('Unexpect error. Please try again later.');
+    }
+
     renderOrderSummary();
     renderPaymentSummary();
 }
