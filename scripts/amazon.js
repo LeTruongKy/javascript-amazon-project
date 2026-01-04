@@ -1,9 +1,13 @@
 import { cart } from "../data/cart-class.js";
-import { products, loadProducts } from "../data/products.js";
+import { products, loadProductsFetch } from "../data/products.js";
 import formatCurrency from "./utils/money.js";
-
-loadProducts(renderProductGrid);
+async function loadPage() {
+  await loadProductsFetch();
+  renderProductGrid();
+}
+loadPage();
 function renderProductGrid() {
+
   const productGrid = document.querySelector('.products-grid');
   products.forEach((item, index) => {
     productGrid.innerHTML += `
@@ -80,9 +84,6 @@ function renderProductGrid() {
   }
   updateCartQuantity();
 }
-
-
-renderProductGrid();
 
 
 
