@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lession 18</title>
+</head>
+<body>
+    <script>
+        /*
+        const xhr = new XMLHttpRequest()
+
+        xhr.addEventListener('load',() => {
+            console.log(xhr.response)
+        })
+
+        xhr.open('GET', 'https://supersimplebackend.dev/greeting')
+        xhr.send()*/
+        /*
+        fetch('https://supersimplebackend.dev/greeting').then((response) => {
+           return  response.text()
+        }).then((res) => {
+            console.log(res)
+        })
+        */
+
+        // async function getGreeting(){
+        //     const hello = await fetch('https://supersimplebackend.dev/greeting').then((response) => {
+        //     return  response.text()
+        // })
+        // console.log(hello)
+        // }
+        // getGreeting()
+
+        // async function postGreeting() {
+        //     const helloName = await fetch('https://supersimplebackend.dev/greeting', {
+        //         method: 'POST',
+        //         headers: {
+        //             'content-Type': 'application/json'
+        //         },
+        //         body: JSON.stringify({
+        //             name: "Truong Ky"
+        //         })
+        //     }).then(res => res)
+        //     const response = await helloName.text()
+        //     console.log(response)
+        // }
+        // postGreeting()
+
+        // async function getAmazon() {
+        //     const res = await fetch('https://www.amazon.com/').then((res) => res)
+        //     .catch((error) => {
+        //         console.log('CORS error. Your resquest was blocked by the backend')
+        //     })
+        // }
+        // getAmazon()
+
+
+        //  async function post() {
+        //     try {
+        //     const helloName = await fetch('https://supersimplebackend.dev', {
+        //         method: 'POST',
+        //         headers: {
+        //             'content-Type': 'application/json'
+        //         }
+        //     }).then(res => res)
+        //     if(helloName.status >= 400){
+        //         throw('await error.json()')
+        //     }
+        //     const response = await helloName.json()
+        //     console.log(response)
+        //     }catch(error){
+        //         console.log(error)
+        //     }
+
+        // }
+        // post()
+    </script>
+</body>
+</html>

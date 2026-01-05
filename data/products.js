@@ -1,14 +1,5 @@
 import formatCurrency from "../scripts/utils/money.js";
-export function getProduct(productId) {
-  let matchingProduct;
-  products.forEach((product) => {
-    if (product.id === productId) {
-      matchingProduct = product
-    }
-  })
 
-  return matchingProduct;
-}
 
 class Product {
   id;
@@ -16,13 +7,14 @@ class Product {
   name;
   rating;
   priceCents;
-
+  keywords;
   constructor(productDetails) {
     this.id = productDetails.id;
     this.image = productDetails.image;
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
 
   getStartUrl() {
@@ -90,10 +82,9 @@ export function loadProductsFetch() {
 
     console.log('load products');
 
-  })/*.catch((error) => {
+  }).catch((error) => {
     console.log('Unexpect error. Please try again later.')
-  })*/
-
+  })
   return promise
 }
 
@@ -121,7 +112,15 @@ export function loadProducts(func) {
   xhr.send()
 }
 
-
+export function getProduct(productId) {
+  let matchingProduct;
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchingProduct = product
+    }
+  })
+  return matchingProduct;
+}
 
 // loadProducts();
 

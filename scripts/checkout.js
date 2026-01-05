@@ -7,12 +7,14 @@ import { cart } from "../data/cart-class.js";
 
 async function loadPage() {
     try {
-        await loadProductsFetch()
-        await new Promise((resolve) => {
-            cart.loadCart(() => {
-                resolve();
-            });
-        })
+        await Promise.all([
+            loadProductsFetch(),
+            new Promise((resolve) => {
+                cart.loadCartFetch(() => {
+                    resolve();
+                });
+            })
+        ])
     } catch (error) {
         console.log('Unexpect error. Please try again later.');
     }
@@ -22,6 +24,8 @@ async function loadPage() {
 }
 
 loadPage()
+
+
 /*
 Promise.all([
     loadProductsFetch(),

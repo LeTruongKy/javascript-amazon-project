@@ -96,6 +96,13 @@ class Cart {
         xhr.open('GET', 'https://supersimplebackend.dev/cart')
         xhr.send()
     }
+
+    async loadCartFetch(func) {
+        const res = await fetch('https://supersimplebackend.dev/cart').then(response => response)
+        const result = await res.text()
+        console.log(result)
+        func()
+    }
 }
 export const cart = new Cart('cart');
 /*

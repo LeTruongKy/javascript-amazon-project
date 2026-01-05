@@ -10,4 +10,10 @@ function isWeekend(date) {
 
 }
 
+
+export function formatDate(date) {
+    const formatted = dayjs(date).format("dddd, MMMM D");
+    return formatted;
+}
+
 export default isWeekend;
